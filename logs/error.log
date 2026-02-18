@@ -8,3 +8,6 @@
 [parameters: {'user_id': 1, 'action': 'UPDATE_ENTITY', 'target_id': 1, 'target_type': 'Entity', 'details': "Updated entity: string. Changes: {'name': 'string', 'type': <EntityType.COMPANY: 'Company'>, 'tax_id': 'string', 'metadata_info': {}, 'status': <EntityStatus.DRAFT: 'Draft'>}"}]
 (Background on this error at: https://sqlalche.me/e/20/f405)
 2026-02-18 14:34:22.436 | ERROR    | app.api.v1.monitoring:health_check:50 - Health Check: Redis offline - 'CacheService' object has no attribute 'redis'
+2026-02-18 14:57:39.270 | ERROR    | app.api.v1.monitoring:health_check:37 - Health Check: Database offline - (pymysql.err.OperationalError) (1045, "Access denied for user 'root'@'localhost' (using password: YES)")
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-02-18 14:57:39.271 | ERROR    | app.api.v1.monitoring:health_check:50 - Health Check: Redis offline - 'CacheService' object has no attribute 'redis'

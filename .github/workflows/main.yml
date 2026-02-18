@@ -9,6 +9,32 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root_password
+          MYSQL_DATABASE: trust_platform_test
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+      redis:
+        image: redis:7.2
+        ports:
+          - 6379:6379
+        options: --health-cmd="redis-cli ping" --health-interval=10s --health-timeout=5s --health-retries=3
+
+    env:
+      ENVIRONMENT: test
+      MYSQL_SERVER: localhost
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root_password
+      MYSQL_DB: trust_platform_test
+      REDIS_HOST: localhost
+      REDIS_PORT: 6379
+      SECRET_KEY: testsecretkey
+      OPENAI_API_KEY: sk-dummy-key-for-tests
+
     steps:
     - uses: actions/checkout@v3
     - name: Set up Python 3.11

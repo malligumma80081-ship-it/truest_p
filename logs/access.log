@@ -41,3 +41,8 @@
 2026-02-18 14:37:54.195 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | GET /api/v1/scoring/ | Status: 401 | Time: 2.24ms | IP: 127.0.0.1
 2026-02-18 14:37:59.932 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | GET /api/v1/scoring/ | Status: 401 | Time: 2.60ms | IP: 127.0.0.1
 2026-02-18 14:38:05.949 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | GET /api/v1/scoring/ | Status: 401 | Time: 2.50ms | IP: 127.0.0.1
+2026-02-18 14:57:38.762 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | GET / | Status: 200 | Time: 1.45ms | IP: testclient
+2026-02-18 14:57:39.270 | ERROR    | app.api.v1.monitoring:health_check:37 - Health Check: Database offline - (pymysql.err.OperationalError) (1045, "Access denied for user 'root'@'localhost' (using password: YES)")
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-02-18 14:57:39.271 | ERROR    | app.api.v1.monitoring:health_check:50 - Health Check: Redis offline - 'CacheService' object has no attribute 'redis'
+2026-02-18 14:57:39.272 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | GET /api/v1/monitoring/health | Status: 200 | Time: 7.86ms | IP: testclient
