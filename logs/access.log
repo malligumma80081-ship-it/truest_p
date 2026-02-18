@@ -1,0 +1,43 @@
+2026-02-18 13:56:50.232 | INFO     | app.main:log_requests:72 - RID= | GET / | Status: 200 | Time: 5.80ms
+2026-02-18 13:56:50.482 | INFO     | app.main:log_requests:72 - RID= | GET /favicon.ico | Status: 404 | Time: 4.76ms
+2026-02-18 13:57:01.596 | INFO     | app.main:log_requests:72 - RID= | GET /docs | Status: 200 | Time: 0.69ms
+2026-02-18 13:57:02.733 | INFO     | app.main:log_requests:72 - RID= | GET /api/v1/openapi.json | Status: 200 | Time: 572.40ms
+2026-02-18 13:58:05.113 | INFO     | app.main:log_requests:72 - RID= | POST /api/v1/auth/register | Status: 201 | Time: 754.44ms
+2026-02-18 13:58:57.458 | INFO     | app.main:log_requests:72 - RID= | POST /api/v1/auth/login/access-token | Status: 200 | Time: 362.18ms
+2026-02-18 13:59:15.735 | INFO     | app.main:log_requests:72 - RID= | POST /api/v1/auth/login | Status: 200 | Time: 336.64ms
+2026-02-18 13:59:39.044 | INFO     | app.main:log_requests:72 - RID= | POST /api/v1/auth/login/access-token | Status: 200 | Time: 324.65ms
+2026-02-18 14:00:19.706 | INFO     | app.main:log_requests:72 - RID= | GET /api/v1/users/me | Status: 200 | Time: 9.80ms
+2026-02-18 14:00:46.694 | INFO     | app.main:log_requests:72 - RID= | GET /api/v1/users/ | Status: 403 | Time: 7.16ms
+2026-02-18 14:01:15.709 | INFO     | app.main:log_requests:72 - RID= | GET /api/v1/users/ | Status: 403 | Time: 7.05ms
+2026-02-18 14:01:30.360 | INFO     | app.main:log_requests:72 - RID= | GET /api/v1/users/ | Status: 403 | Time: 5.42ms
+2026-02-18 14:09:34.030 | ERROR    | app.services.audit_service:log_action:34 - Failed to create audit log: (pymysql.err.ProgrammingError) (1146, "Table 'trust_platform.audit_logs' doesn't exist")
+[SQL: INSERT INTO audit_logs (user_id, action, target_id, target_type, details) VALUES (%(user_id)s, %(action)s, %(target_id)s, %(target_type)s, %(details)s)]
+[parameters: {'user_id': 1, 'action': 'CREATE_ENTITY', 'target_id': 1, 'target_type': 'Entity', 'details': 'Onboarded entity: string (Company)'}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-02-18 14:09:34.038 | INFO     | app.main:log_requests:72 - RID= | POST /api/v1/entities/ | Status: 201 | Time: 68.45ms
+2026-02-18 14:10:40.023 | INFO     | app.main:log_requests:72 - RID= | GET /api/v1/entities/ | Status: 200 | Time: 18.80ms
+2026-02-18 14:11:35.552 | INFO     | app.main:log_requests:72 - RID= | GET /api/v1/entities/0 | Status: 404 | Time: 14.09ms
+2026-02-18 14:11:44.725 | INFO     | app.main:log_requests:72 - RID= | GET /api/v1/entities/1 | Status: 200 | Time: 7.19ms
+2026-02-18 14:12:25.974 | ERROR    | app.main:validation_exception_handler:92 - Validation Error: ["('body', 85): JSON decode error"]
+2026-02-18 14:12:25.975 | INFO     | app.main:log_requests:72 - RID= | PUT /api/v1/entities/1 | Status: 422 | Time: 2.86ms
+2026-02-18 14:12:48.995 | ERROR    | app.services.audit_service:log_action:34 - Failed to create audit log: (pymysql.err.ProgrammingError) (1146, "Table 'trust_platform.audit_logs' doesn't exist")
+[SQL: INSERT INTO audit_logs (user_id, action, target_id, target_type, details) VALUES (%(user_id)s, %(action)s, %(target_id)s, %(target_type)s, %(details)s)]
+[parameters: {'user_id': 1, 'action': 'UPDATE_ENTITY', 'target_id': 1, 'target_type': 'Entity', 'details': "Updated entity: string. Changes: {'name': 'string', 'type': <EntityType.COMPANY: 'Company'>, 'tax_id': 'string', 'metadata_info': {}, 'status': <EntityStatus.DRAFT: 'Draft'>}"}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-02-18 14:12:49.005 | INFO     | app.main:log_requests:72 - RID= | PUT /api/v1/entities/1 | Status: 200 | Time: 24.85ms
+2026-02-18 14:13:52.815 | INFO     | app.main:log_requests:72 - RID= | GET /api/v1/scoring/rules | Status: 200 | Time: 31.24ms
+2026-02-18 14:28:40.637 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | GET / | Status: 200 | Time: 4.20ms | IP: 127.0.0.1
+2026-02-18 14:28:40.672 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | GET /docs | Status: 200 | Time: 35.22ms | IP: 127.0.0.1
+2026-02-18 14:33:56.267 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | PUT /api/v1/scoring/rules/1 | Status: 401 | Time: 24.39ms | IP: 127.0.0.1
+2026-02-18 14:34:08.297 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | PUT /api/v1/scoring/rules/0 | Status: 401 | Time: 4.44ms | IP: 127.0.0.1
+2026-02-18 14:34:22.404 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | HEAD /api/v1/monitoring/health | Status: 405 | Time: 0.41ms | IP: 127.0.0.1
+2026-02-18 14:34:22.436 | ERROR    | app.api.v1.monitoring:health_check:50 - Health Check: Redis offline - 'CacheService' object has no attribute 'redis'
+2026-02-18 14:34:22.437 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | GET /api/v1/monitoring/health | Status: 200 | Time: 29.01ms | IP: 127.0.0.1
+2026-02-18 14:35:26.610 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | POST /api/v1/scoring/ | Status: 401 | Time: 4.13ms | IP: 127.0.0.1
+2026-02-18 14:35:31.887 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | POST /api/v1/scoring/ | Status: 401 | Time: 5.47ms | IP: 127.0.0.1
+2026-02-18 14:35:32.369 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | POST /api/v1/scoring/ | Status: 401 | Time: 4.12ms | IP: 127.0.0.1
+2026-02-18 14:37:01.903 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | POST /api/v1/scoring/ | Status: 401 | Time: 3.49ms | IP: 127.0.0.1
+2026-02-18 14:37:44.153 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | GET /api/v1/scoring/ | Status: 401 | Time: 3.94ms | IP: 127.0.0.1
+2026-02-18 14:37:54.195 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | GET /api/v1/scoring/ | Status: 401 | Time: 2.24ms | IP: 127.0.0.1
+2026-02-18 14:37:59.932 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | GET /api/v1/scoring/ | Status: 401 | Time: 2.60ms | IP: 127.0.0.1
+2026-02-18 14:38:05.949 | INFO     | app.middleware.logging_middleware:dispatch:20 - API Request | GET /api/v1/scoring/ | Status: 401 | Time: 2.50ms | IP: 127.0.0.1

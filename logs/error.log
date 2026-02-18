@@ -1,0 +1,10 @@
+2026-02-18 14:09:34.030 | ERROR    | app.services.audit_service:log_action:34 - Failed to create audit log: (pymysql.err.ProgrammingError) (1146, "Table 'trust_platform.audit_logs' doesn't exist")
+[SQL: INSERT INTO audit_logs (user_id, action, target_id, target_type, details) VALUES (%(user_id)s, %(action)s, %(target_id)s, %(target_type)s, %(details)s)]
+[parameters: {'user_id': 1, 'action': 'CREATE_ENTITY', 'target_id': 1, 'target_type': 'Entity', 'details': 'Onboarded entity: string (Company)'}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-02-18 14:12:25.974 | ERROR    | app.main:validation_exception_handler:92 - Validation Error: ["('body', 85): JSON decode error"]
+2026-02-18 14:12:48.995 | ERROR    | app.services.audit_service:log_action:34 - Failed to create audit log: (pymysql.err.ProgrammingError) (1146, "Table 'trust_platform.audit_logs' doesn't exist")
+[SQL: INSERT INTO audit_logs (user_id, action, target_id, target_type, details) VALUES (%(user_id)s, %(action)s, %(target_id)s, %(target_type)s, %(details)s)]
+[parameters: {'user_id': 1, 'action': 'UPDATE_ENTITY', 'target_id': 1, 'target_type': 'Entity', 'details': "Updated entity: string. Changes: {'name': 'string', 'type': <EntityType.COMPANY: 'Company'>, 'tax_id': 'string', 'metadata_info': {}, 'status': <EntityStatus.DRAFT: 'Draft'>}"}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-02-18 14:34:22.436 | ERROR    | app.api.v1.monitoring:health_check:50 - Health Check: Redis offline - 'CacheService' object has no attribute 'redis'
